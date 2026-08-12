@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071018" />
+    <meta
+      name="description"
+      content="Signal Drift is a tiny neon arcade game. Pilot the courier or watch Codex play live."
+    />
+    <title>Signal Drift — A tiny neon arcade</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-mode="play">
+    <div class="page-noise" aria-hidden="true"></div>
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Signal Drift home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>Signal Drift</span>
+        </a>
+        <nav class="topnav" aria-label="Primary navigation">
+          <a href="#how-to-play">How to play</a>
+          <a class="nav-live" href="watch.html"><span></span>Watch live</a>
+        </nav>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span>Micro arcade / 001</div>
+        <h1 id="page-title">Keep the signal<br /><em>alive.</em></h1>
+        <p class="hero-copy">
+          Thread a courier through a field of collapsing noise. Chase the bright shards,
+          trust your drift, and don’t let the pulse touch your hull.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#game">Enter cockpit <span aria-hidden="true">↘</span></a>
+          <a class="button button-ghost" href="watch.html">Watch Codex play <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-metrics" aria-label="Game details">
+          <div><strong>∞</strong><span>Runs to beat</span></div>
+          <div><strong>01</strong><span>Button to start</span></div>
+          <div><strong>100%</strong><span>Browser-based</span></div>
+        </div>
+      </section>
+
+      <section class="game-layout" id="game" aria-labelledby="game-title">
+        <div class="game-card">
+          <div class="game-topline">
+            <div>
+              <div class="card-kicker">Live cockpit</div>
+              <h2 id="game-title">Signal field <span class="heading-slash">/</span> <span id="modeName">manual</span></h2>
+            </div>
+            <div class="telemetry" aria-live="polite">
+              <div><span>Score</span><strong id="scoreValue">0000</strong></div>
+              <div><span>Best</span><strong id="bestValue">0000</strong></div>
+              <div><span>Run</span><strong id="runValue">01</strong></div>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="gameCanvas" width="960" height="540" aria-label="Signal Drift game field"></canvas>
+            <div class="canvas-corner corner-tl" aria-hidden="true"></div>
+            <div class="canvas-corner corner-br" aria-hidden="true"></div>
+            <div class="game-overlay" id="gameOverlay">
+              <div class="overlay-orbit" aria-hidden="true"></div>
+              <div class="overlay-kicker" id="overlayKicker">Pilot requested</div>
+              <h3 id="overlayTitle">Ready to drift?</h3>
+              <p id="overlayCopy">Use ← → or A / D to slide through the gaps. Collect shards for a better signal.</p>
+              <button class="button button-primary overlay-button" id="startButton" type="button">Start run <span aria-hidden="true">→</span></button>
+              <div class="overlay-hint">Press space to start · Esc to pause</div>
+            </div>
+          </div>
+
+          <div class="game-bottomline">
+            <div class="status-readout"><span class="status-dot" id="statusDot"></span><span id="statusText">Awaiting pilot input</span></div>
+            <div class="game-actions">
+              <button class="text-button" id="pauseButton" type="button" aria-label="Pause game">Pause <span aria-hidden="true">Ⅱ</span></button>
+              <button class="text-button" id="shareWatchButton" type="button">Share live pilot <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <div class="mobile-controls" aria-label="Touch controls">
+            <button class="control-button" data-control="left" type="button" aria-label="Move left">←</button>
+            <span>steer</span>
+            <button class="control-button" data-control="right" type="button" aria-label="Move right">→</button>
+          </div>
+        </div>
+
+        <aside class="side-panel" id="how-to-play">
+          <div class="side-label">Run protocol</div>
+          <p class="side-intro">A calm hand wins. The field is always moving, but the next gap is already waiting.</p>
+          <ol class="protocol-list">
+            <li><span>01</span><div><strong>Read the pulse</strong><p>Bright bars are noise. The open space is your lane.</p></div></li>
+            <li><span>02</span><div><strong>Hold your line</strong><p>Small corrections keep your signal stable through the gate.</p></div></li>
+            <li><span>03</span><div><strong>Chase shards</strong><p>Every shard boosts your score and your streak.</p></div></li>
+          </ol>
+          <div class="side-callout">
+            <span class="callout-orb" aria-hidden="true"></span>
+            <div><strong>Codex is piloting live</strong><p>Open the spectator link any time to watch the autopilot find its line.</p></div>
+            <a href="watch.html" aria-label="Open the live Codex pilot">↗</a>
+          </div>
+        </aside>
+      </section>
+
+      <section class="lower-band">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span>Small game, open signal</div>
+          <h2>Made to be passed<br /><em>around.</em></h2>
+        </div>
+        <div class="lower-copy">
+          <p>Signal Drift is a no-login, no-download arcade toy. Share the game, then send someone to the live cockpit and let them watch Codex chase a clean run.</p>
+          <a class="inline-link" href="https://github.com/JaronKBragg7337/signal-drift" target="_blank" rel="noreferrer">View the source on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Signal Drift / 2026</span>
+        <span>Built for a small screen and a long run.</span>
+      </footer>
+    </main>
+    <div class="sr-only" id="liveMessage" aria-live="assertive"></div>
+    <script src="game.js"></script>
+  </body>
+</html>

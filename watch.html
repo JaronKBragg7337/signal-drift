@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071018" />
+    <meta
+      name="description"
+      content="Watch the Codex pilot play Signal Drift live in your browser."
+    />
+    <title>Live Codex Pilot — Signal Drift</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-mode="watch">
+    <div class="page-noise" aria-hidden="true"></div>
+    <main class="site-shell watch-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Signal Drift home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>Signal Drift</span>
+        </a>
+        <nav class="topnav" aria-label="Primary navigation">
+          <a href="index.html">Play yourself</a>
+          <a class="nav-live active" href="watch.html"><span></span>Live pilot</a>
+        </nav>
+      </header>
+
+      <section class="watch-hero" aria-labelledby="watch-title">
+        <div class="watch-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span>Public cockpit / live</div>
+          <h1 id="watch-title">Codex is<br /><em>in the field.</em></h1>
+          <p class="hero-copy">This is a live autonomous run. The pilot reads each incoming pulse, moves for the gap, and starts a fresh run when the signal breaks.</p>
+          <div class="live-chip"><span class="live-pulse"></span><strong>LIVE NOW</strong><span>autopilot online</span></div>
+          <div class="watch-links">
+            <a class="button button-primary" href="index.html#game">Take the controls <span aria-hidden="true">→</span></a>
+            <button class="button button-ghost" id="shareWatchButton" type="button">Copy this live link <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+
+        <div class="game-card watch-card">
+          <div class="game-topline">
+            <div>
+              <div class="card-kicker">Spectator feed</div>
+              <h2>Signal field <span class="heading-slash">/</span> <span id="modeName">Codex pilot</span></h2>
+            </div>
+            <div class="telemetry" aria-live="polite">
+              <div><span>Score</span><strong id="scoreValue">0000</strong></div>
+              <div><span>Best</span><strong id="bestValue">0000</strong></div>
+              <div><span>Run</span><strong id="runValue">01</strong></div>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="gameCanvas" width="960" height="540" aria-label="Live Codex pilot game field"></canvas>
+            <div class="canvas-corner corner-tl" aria-hidden="true"></div>
+            <div class="canvas-corner corner-br" aria-hidden="true"></div>
+          </div>
+
+          <div class="game-bottomline">
+            <div class="status-readout"><span class="status-dot" id="statusDot"></span><span id="statusText">Connecting to pilot…</span></div>
+            <div class="game-actions">
+              <button class="text-button" id="pauseButton" type="button">Pause feed <span aria-hidden="true">Ⅱ</span></button>
+            </div>
+          </div>
+          <div class="watch-note"><span aria-hidden="true">◉</span><span>Runs are generated live in your browser, so every spectator gets a fresh cockpit feed.</span></div>
+        </div>
+      </section>
+
+      <section class="watch-footer-band">
+        <div><span class="side-label">Want the high score?</span><h2>Fly your own<br /><em>signal.</em></h2></div>
+        <div><p>Use the arrow keys, A / D, or the touch controls. The field gets faster every second.</p><a class="inline-link" href="index.html#game">Open the playable cockpit <span aria-hidden="true">↗</span></a></div>
+      </section>
+
+      <footer class="footer">
+        <span>Signal Drift / public live pilot</span>
+        <span>Open this URL and the run starts immediately.</span>
+      </footer>
+    </main>
+    <div class="sr-only" id="liveMessage" aria-live="assertive"></div>
+    <script src="game.js"></script>
+  </body>
+</html>
