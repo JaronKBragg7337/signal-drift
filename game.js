@@ -7,6 +7,7 @@
   const ctx = canvas.getContext("2d");
   const mode = document.body.dataset.mode === "watch" ? "watch" : "play";
   const isWatchMode = mode === "watch";
+  const isOperatorMode = isWatchMode && new URLSearchParams(window.location.search).get("operator") === "1";
   const W = 960;
   const H = 540;
   const PLAYER_Y = H - 92;
@@ -28,9 +29,11 @@
     statusDot: document.getElementById("statusDot"),
     liveMessage: document.getElementById("liveMessage"),
     modeName: document.getElementById("modeName"),
+    watchNoteText: document.getElementById("watchNoteText"),
   };
 
   const input = { left: false, right: false, pointerX: null };
+  const operatorRelease = { left: null, right: null };
   let random = seededRandom(isWatchMode ? 19870314 : Math.floor(Date.now() / 60000));
   let lastFrame = performance.now();
   let animationFrame;
@@ -106,7 +109,7 @@
     state.previousGateX = W / 2;
     ui.overlay?.classList.add("hidden");
     ui.statusDot?.classList.remove("alert");
-    setStatus(isWatchMode ? `Live run ${String(state.run).padStart(2, "0")} · pilot online` : "Signal locked · find the first gap");
+    setStatus(isWatchMode ? `Live run ${String(state.run).padStart(2, "0")} · ${isOperatorMode ? "Codex connected" : "pilot online"}` : "Signal locked · find the first gap");
     updateTelemetry();
   }
 
@@ -218,9 +221,9 @@
     state.flash = Math.max(0, state.flash - dt * 2.8);
 
     if (state.status === "over") {
-      if (isWatchMode) {
-        state.restartTimer -= dt;
-        if (state.restartTimer <= 0) resetRun(state.run + 1, 19870314 + state.run * 97);
+    if (isWatchMode) {
+      state.restartTimer -= dt;
+      if (state.restartTimer <= 0) resetRun(state.run + 1, 19870314 + state.run * 97);
       }
       return;
     }
@@ -235,7 +238,7 @@
     }
 
     const player = state.player;
-    if (isWatchMode) {
+    if (isWatchMode && !isOperatorMode) {
       const target = findAutopilotTarget();
       const delta = target - player.x;
       player.vx += delta * dt * 7.2;
@@ -252,6 +255,10 @@
     player.vx = clamp(player.vx, -520, 520);
     player.x = clamp(player.x + player.vx * dt, 38, W - 38);
     player.tilt += (clamp(player.vx / 420, -0.22, 0.22) - player.tilt) * dt * 8;
+    if (isOperatorMode) {
+      const operatorTarget = findAutopilotTarget();
+      canvas.dataset.pilotState = `${Math.round(player.x)},${Math.round(operatorTarget)}`;
+    }
 
     for (const gate of state.gates) {
       gate.y += gate.speed * dt;
@@ -455,12 +462,13 @@
   }
 
   function setupUi() {
-    if (ui.modeName && isWatchMode) ui.modeName.textContent = "Codex pilot";
+    if (ui.modeName && isWatchMode) ui.modeName.textContent = isOperatorMode ? "Codex operator" : "Codex pilot";
     if (ui.pauseButton) ui.pauseButton.innerHTML = isWatchMode ? "Pause feed <span aria-hidden=\"true\">Ⅱ</span>" : "Pause <span aria-hidden=\"true\">Ⅱ</span>";
     if (isWatchMode) {
       ui.overlay?.classList.add("hidden");
-      setStatus("Connecting to pilot…");
-      window.setTimeout(() => setStatus("Live run 01 · pilot online"), 500);
+      setStatus(isOperatorMode ? "Connecting Codex operator…" : "Connecting to pilot…");
+      window.setTimeout(() => setStatus(isOperatorMode ? "Live run 01 · Codex connected" : "Live run 01 · pilot online"), 500);
+      if (isOperatorMode && ui.watchNoteText) ui.watchNoteText.textContent = "Codex is steering this cockpit live. When this task stops, the operator feed will stop too.";
     }
     ui.startButton?.addEventListener("click", beginManualRun);
     ui.pauseButton?.addEventListener("click", togglePause);
@@ -480,12 +488,27 @@
   }
 
   document.addEventListener("keydown", (event) => {
-    if (["ArrowLeft", "a", "A"].includes(event.key)) { input.left = true; event.preventDefault(); }
-    if (["ArrowRight", "d", "D"].includes(event.key)) { input.right = true; event.preventDefault(); }
+    if (["ArrowLeft", "a", "A"].includes(event.key)) {
+      input.left = true;
+      if (isOperatorMode) {
+        window.clearTimeout(operatorRelease.left);
+        operatorRelease.left = window.setTimeout(() => { input.left = false; }, 145);
+      }
+      event.preventDefault();
+    }
+    if (["ArrowRight", "d", "D"].includes(event.key)) {
+      input.right = true;
+      if (isOperatorMode) {
+        window.clearTimeout(operatorRelease.right);
+        operatorRelease.right = window.setTimeout(() => { input.right = false; }, 145);
+      }
+      event.preventDefault();
+    }
     if ([" ", "Enter"].includes(event.key) && !isWatchMode) { event.preventDefault(); beginManualRun(); }
     if (["Escape", "p", "P"].includes(event.key)) { event.preventDefault(); togglePause(); }
   });
   document.addEventListener("keyup", (event) => {
+    if (isOperatorMode) return;
     if (["ArrowLeft", "a", "A"].includes(event.key)) input.left = false;
     if (["ArrowRight", "d", "D"].includes(event.key)) input.right = false;
   });
